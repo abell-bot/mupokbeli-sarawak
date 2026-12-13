@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MupokBeli Crow's Foot ERD (9 Tables) - Member 2</title>
+<style>
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #FAF6EE;
+    color: #1E223F;
+    margin: 0;
+    padding: 20px;
+  }
+  .header-bar {
+    max-width: 1360px;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1E223F;
+    color: #FFF;
+    padding: 14px 22px;
+    border-radius: 8px;
+    border-bottom: 4px solid #D49B4B;
+  }
+  .header-bar h1 { margin: 0; font-size: 18px; }
+  .header-bar p { margin: 2px 0 0; font-size: 12px; color: #E8C988; }
+  .print-btn {
+    background: #D49B4B;
+    color: #1E223F;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .canvas-wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid #DDD4BE;
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    box-shadow: 0 4px 14px rgba(30,34,63,0.08);
+  }
+  .legend {
+    max-width: 1360px;
+    margin: 12px auto 0;
+    font-size: 12.5px;
+    background: #FFF;
+    border: 1px solid #DDD4BE;
+    border-radius: 8px;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  @media print {
+    body { background: #FFF; padding: 0; }
+    .print-btn { display: none; }
+    .canvas-wrap { box-shadow: none; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header-bar">
+  <div>
+    <h1>MUPOK BELI &mdash; Entity-Relationship Diagram (Crow's Foot, 3NF, 9 Related Tables)</h1>
+    <p>TMN3223 Web Application Development &bull; Member 2: Marcella Markus (104863) &bull; Sarawak Traditional Crafts</p>
+  </div>
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<div class="canvas-wrap">
+<svg viewBox="0 0 1320 900" width="1320" height="900" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .tbl-box { fill: #FFFFFF; stroke: #1E223F; stroke-width: 1.8; rx: 6; }
+      .tbl-hdr { fill: #1E223F; }
+      .tbl-hdr-bridge { fill: #B8533E; }
+      .tbl-hdr-audit { fill: #3A5F49; }
+      .hdr-txt { fill: #FFFFFF; font-size: 13px; font-weight: 700; }
+      .col-txt { fill: #222638; font-size: 11.5px; }
+      .type-txt { fill: #6B7280; font-size: 10.5px; text-anchor: end; }
+      .pk-tag { fill: #D49B4B; font-size: 10px; font-weight: 800; }
+      .fk-tag { fill: #B8533E; font-size: 10px; font-weight: 800; }
+      .rel-line { fill: none; stroke: #475569; stroke-width: 1.8; }
+      .rel-line-mm { fill: none; stroke: #B8533E; stroke-width: 2; stroke-dasharray: 5,3; }
+      .rel-lbl { fill: #1E223F; font-size: 10.5px; font-weight: 700; background: #FFF; }
+    </style>
+  </defs>
+
+  <!-- ==================== RELATIONSHIP CONNECTOR LINES ==================== -->
+  <!-- 1. states (290,115) -> users (410,115) [1:M] -->
+  <path class="rel-line" d="M 290 115 L 410 115"/>
+  <line x1="302" y1="108" x2="302" y2="122" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 398 115 L 410 108 M 398 115 L 410 122" stroke="#475569" stroke-width="1.8" fill="none"/>
+  <text x="330" y="108" class="rel-lbl">1 : M</text>
+
+  <!-- 2. states (160,185) -> orders (410,480) [1:M] -->
+  <path class="rel-line" d="M 160 185 L 160 510 L 410 510"/>
+  <line x1="153" y1="197" x2="167" y2="197" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 398 510 L 410 503 M 398 510 L 410 517" stroke="#475569" stroke-width="1.8" fill="none"/>
+  <text x="235" y="503" class="rel-lbl">1 : M (delivery state)</text>
+
+  <!-- 3. users (555,315) -> orders (555,390) [1:M] -->
+  <path class="rel-line" d="M 555 315 L 555 390"/>
+  <line x1="548" y1="327" x2="562" y2="327" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 555 378 L 548 390 M 555 378 L 562 390" stroke="#475569" stroke-width="1.8" fill="none"/>
+  <text x="564" y="358" class="rel-lbl">1 : M (places)</text>
+
+  <!-- 4. users (700,150) -> cart_items (770,150) [1:M into M:M bridge] -->
+  <path class="rel-line-mm" d="M 700 150 L 770 150"/>
+  <line x1="712" y1="143" x2="712" y2="157" stroke="#B8533E" stroke-width="1.8"/>
+  <path d="M 758 150 L 770 143 M 758 150 L 770 157" stroke="#B8533E" stroke-width="1.8" fill="none"/>
+  <text x="717" y="139" class="rel-lbl" fill="#B8533E">1 : M</text>
+
+  <!-- 5. products (1040,340) -> cart_items (900,245) [1:M into M:M bridge] -->
+  <path class="rel-line-mm" d="M 1040 410 L 900 410 L 900 245"/>
+  <line x1="1028" y1="403" x2="1028" y2="417" stroke="#B8533E" stroke-width="1.8"/>
+  <path d="M 900 257 L 893 245 M 900 257 L 907 245" stroke="#B8533E" stroke-width="1.8" fill="none"/>
+
+  <!-- 6. categories (1170,225) -> products (1170,320) [1:M] -->
+  <path class="rel-line" d="M 1170 225 L 1170 320"/>
+  <line x1="1163" y1="237" x2="1177" y2="237" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 1170 308 L 1163 320 M 1170 308 L 1177 320" stroke="#475569" stroke-width="1.8" fill="none"/>
+  <text x="1180" y="278" class="rel-lbl">1 : M (classifies)</text>
+
+  <!-- 7. orders (700,520) -> order_items (770,520) [1:M into M:M bridge] -->
+  <path class="rel-line-mm" d="M 700 520 L 770 520"/>
+  <line x1="712" y1="513" x2="712" y2="527" stroke="#B8533E" stroke-width="1.8"/>
+  <path d="M 758 520 L 770 513 M 758 520 L 770 527" stroke="#B8533E" stroke-width="1.8" fill="none"/>
+  <text x="717" y="509" class="rel-lbl" fill="#B8533E">1 : M</text>
+
+  <!-- 8. products (1040,520) -> order_items (1010,520) [1:M into M:M bridge] -->
+  <path class="rel-line-mm" d="M 1040 520 L 1010 520"/>
+  <line x1="1032" y1="513" x2="1032" y2="527" stroke="#B8533E" stroke-width="1.8"/>
+  <path d="M 1020 520 L 1010 513 M 1020 520 L 1010 527" stroke="#B8533E" stroke-width="1.8" fill="none"/>
+
+  <!-- 9. users (410,235) -> audit_logs (160,620) [1:M Admin logs] -->
+  <path class="rel-line" d="M 410 235 L 345 235 L 345 690 L 320 690"/>
+  <line x1="398" y1="228" x2="398" y2="242" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 332 690 L 320 683 M 332 690 L 320 697" stroke="#475569" stroke-width="1.8" fill="none"/>
+  <text x="352" y="615" class="rel-lbl" fill="#3A5F49">1 : M (admin logs)</text>
+
+  <!-- 10. orders (555,685) -> order_status_history (555,730) [1:M] -->
+  <path class="rel-line" d="M 555 685 L 555 730"/>
+  <line x1="548" y1="695" x2="562" y2="695" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 555 718 L 548 730 M 555 718 L 562 730" stroke="#475569" stroke-width="1.8" fill="none"/>
+  <text x="565" y="714" class="rel-lbl">1 : M</text>
+
+  <!-- ==================== TABLE 1: states ==================== -->
+  <g transform="translate(30, 45)">
+    <rect class="tbl-box" width="260" height="140"/>
+    <rect class="tbl-hdr" width="260" height="30" rx="5"/>
+    <text x="12" y="20" class="hdr-txt">1. states</text>
+    <text x="12" y="50" class="pk-tag">PK</text><text x="38" y="50" class="col-txt">state_id</text><text x="248" y="50" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="72" class="col-txt">state_name (UQ)</text><text x="248" y="72" class="type-txt">VARCHAR(50)</text>
+    <text x="38" y="94" class="col-txt">shipping_zone</text><text x="248" y="94" class="type-txt">ENUM</text>
+    <text x="38" y="116" class="col-txt">base_shipping_rm</text><text x="248" y="116" class="type-txt">DECIMAL(6,2)</text>
+  </g>
+
+  <!-- ==================== TABLE 2: users ==================== -->
+  <g transform="translate(410, 35)">
+    <rect class="tbl-box" width="290" height="280"/>
+    <rect class="tbl-hdr" width="290" height="30" rx="5"/>
+    <text x="12" y="20" class="hdr-txt">2. users</text>
+    <text x="12" y="48" class="pk-tag">PK</text><text x="38" y="48" class="col-txt">user_id</text><text x="278" y="48" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="68" class="col-txt">full_name</text><text x="278" y="68" class="type-txt">VARCHAR(100)</text>
+    <text x="38" y="88" class="col-txt">email (UQ, lowercase)</text><text x="278" y="88" class="type-txt">VARCHAR(100)</text>
+    <text x="38" y="108" class="col-txt">phone</text><text x="278" y="108" class="type-txt">VARCHAR(15)</text>
+    <text x="38" y="128" class="col-txt">address_line</text><text x="278" y="128" class="type-txt">VARCHAR(200)</text>
+    <text x="38" y="148" class="col-txt">postcode</text><text x="278" y="148" class="type-txt">CHAR(5)</text>
+    <text x="38" y="168" class="col-txt">city</text><text x="278" y="168" class="type-txt">VARCHAR(80)</text>
+    <text x="12" y="188" class="fk-tag">FK</text><text x="38" y="188" class="col-txt">state_id</text><text x="278" y="188" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="208" class="col-txt">password_hash</text><text x="278" y="208" class="type-txt">VARCHAR(255)</text>
+    <text x="38" y="228" class="col-txt">role ('member','admin')</text><text x="278" y="228" class="type-txt">ENUM</text>
+    <text x="38" y="248" class="col-txt">is_active</text><text x="278" y="248" class="type-txt">TINYINT(1)</text>
+    <text x="38" y="268" class="col-txt">created_at / updated_at</text><text x="278" y="268" class="type-txt">TIMESTAMP</text>
+  </g>
+
+  <!-- ==================== TABLE 5: cart_items (M:M Bridge) ==================== -->
+  <g transform="translate(770, 75)">
+    <rect class="tbl-box" width="240" height="170"/>
+    <rect class="tbl-hdr-bridge" width="240" height="30" rx="5"/>
+    <text x="12" y="20" class="hdr-txt">5. cart_items (M:M Bridge)</text>
+    <text x="12" y="50" class="pk-tag">PK</text><text x="38" y="50" class="col-txt">cart_item_id</text><text x="228" y="50" class="type-txt">INT UNSIGNED</text>
+    <text x="12" y="72" class="fk-tag">FK</text><text x="38" y="72" class="col-txt">user_id (UQ1)</text><text x="228" y="72" class="type-txt">INT UNSIGNED</text>
+    <text x="12" y="94" class="fk-tag">FK</text><text x="38" y="94" class="col-txt">product_id (UQ1)</text><text x="228" y="94" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="116" class="col-txt">quantity (&ge; 1)</text><text x="228" y="116" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="138" class="col-txt">added_at / updated_at</text><text x="228" y="138" class="type-txt">TIMESTAMP</text>
+  </g>
+
+  <!-- ==================== TABLE 3: categories ==================== -->
+  <g transform="translate(1040, 45)">
+    <rect class="tbl-box" width="255" height="180"/>
+    <rect class="tbl-hdr" width="255" height="30" rx="5"/>
+    <text x="12" y="20" class="hdr-txt">3. categories</text>
+    <text x="12" y="50" class="pk-tag">PK</text><text x="38" y="50" class="col-txt">category_id</text><text x="243" y="50" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="72" class="col-txt">category_name (UQ)</text><text x="243" y="72" class="type-txt">VARCHAR(80)</text>
+    <text x="38" y="94" class="col-txt">category_slug (UQ)</text><text x="243" y="94" class="type-txt">VARCHAR(90)</text>
+    <text x="38" y="116" class="col-txt">description</text><text x="243" y="116" class="type-txt">VARCHAR(300)</text>
+    <text x="38" y="138" class="col-txt">is_active</text><text x="243" y="138" class="type-txt">TINYINT(1)</text>
+    <text x="38" y="160" class="col-txt">created_at</text><text x="243" y="160" class="type-txt">TIMESTAMP</text>
+  </g>
+
+  <!-- ==================== TABLE 4: products ==================== -->
+  <g transform="translate(1040, 320)">
+    <rect class="tbl-box" width="255" height="250"/>
+    <rect class="tbl-hdr" width="255" height="30" rx="5"/>
+    <text x="12" y="20" class="hdr-txt">4. products</text>
+    <text x="12" y="50" class="pk-tag">PK</text><text x="38" y="50" class="col-txt">product_id</text><text x="243" y="50" class="type-txt">INT UNSIGNED</text>
+    <text x="12" y="72" class="fk-tag">FK</text><text x="38" y="72" class="col-txt">category_id (UQ1)</text><text x="243" y="72" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="94" class="col-txt">product_name (UQ1)</text><text x="243" y="94" class="type-txt">VARCHAR(100)</text>
+    <text x="38" y="116" class="col-txt">description</text><text x="243" y="116" class="type-txt">VARCHAR(1000)</text>
+    <text x="38" y="138" class="col-txt">price (&gt; 0)</text><text x="243" y="138" class="type-txt">DECIMAL(7,2)</text>
+    <text x="38" y="160" class="col-txt">stock (0..9999)</text><text x="243" y="160" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="182" class="col-txt">image_file</text><text x="243" y="182" class="type-txt">VARCHAR(150)</text>
+    <text x="38" y="204" class="col-txt">is_available</text><text x="243" y="204" class="type-txt">TINYINT(1)</text>
+    <text x="38" y="226" class="col-txt">created_at / updated_at</text><text x="243" y="226" class="type-txt">TIMESTAMP</text>
+  </g>
+
+  <!-- ==================== TABLE 6: orders ==================== -->
+  <g transform="translate(410, 390)">
+    <rect class="tbl-box" width="290" height="295"/>
+    <rect class="tbl-hdr" width="290" height="30" rx="5"/>
+    <text x="12" y="20" class="hdr-txt">6. orders</text>
+    <text x="12" y="48" class="pk-tag">PK</text><text x="38" y="48" class="col-txt">order_id</text><text x="278" y="48" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="68" class="col-txt">order_number (UQ)</text><text x="278" y="68" class="type-txt">VARCHAR(30)</text>
+    <text x="12" y="88" class="fk-tag">FK</text><text x="38" y="88" class="col-txt">user_id</text><text x="278" y="88" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="108" class="col-txt">recipient_name &amp; phone</text><text x="278" y="108" class="type-txt">VARCHAR</text>
+    <text x="38" y="128" class="col-txt">delivery_address</text><text x="278" y="128" class="type-txt">VARCHAR(200)</text>
+    <text x="38" y="148" class="col-txt">postcode &amp; city</text><text x="278" y="148" class="type-txt">CHAR(5)/VARCHAR</text>
+    <text x="12" y="168" class="fk-tag">FK</text><text x="38" y="168" class="col-txt">state_id</text><text x="278" y="168" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="188" class="col-txt">subtotal / shipping / discount</text><text x="278" y="188" class="type-txt">DECIMAL</text>
+    <text x="38" y="208" class="col-txt">total_amount</text><text x="278" y="208" class="type-txt">DECIMAL(9,2)</text>
+    <text x="38" y="228" class="col-txt">payment_method &amp; ref</text><text x="278" y="228" class="type-txt">ENUM/VARCHAR</text>
+    <text x="38" y="248" class="col-txt">order_status</text><text x="278" y="248" class="type-txt">ENUM(6 states)</text>
+    <text x="38" y="268" class="col-txt">created_at / updated_at</text><text x="278" y="268" class="type-txt">TIMESTAMP</text>
+  </g>
+
+  <!-- ==================== TABLE 7: order_items (Core M:M Bridge) ==================== -->
+  <g transform="translate(770, 440)">
+    <rect class="tbl-box" width="240" height="195"/>
+    <rect class="tbl-hdr-bridge" width="240" height="30" rx="5"/>
+    <text x="12" y="20" class="hdr-txt">7. order_items (M:M Bridge)</text>
+    <text x="12" y="50" class="pk-tag">PK</text><text x="38" y="50" class="col-txt">order_item_id</text><text x="228" y="50" class="type-txt">INT UNSIGNED</text>
+    <text x="12" y="72" class="fk-tag">FK</text><text x="38" y="72" class="col-txt">order_id (UQ1)</text><text x="228" y="72" class="type-txt">INT UNSIGNED</text>
+    <text x="12" y="94" class="fk-tag">FK</text><text x="38" y="94" class="col-txt">product_id (UQ1)</text><text x="228" y="94" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="116" class="col-txt">product_name_snapshot</text><text x="228" y="116" class="type-txt">VARCHAR(100)</text>
+    <text x="38" y="138" class="col-txt">unit_price (history!)</text><text x="228" y="138" class="type-txt">DECIMAL(7,2)</text>
+    <text x="38" y="160" class="col-txt">quantity</text><text x="228" y="160" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="180" class="col-txt">line_total</text><text x="228" y="180" class="type-txt">DECIMAL(9,2)</text>
+  </g>
+
+  <!-- ==================== TABLE 9: audit_logs (Member 2 Star Feature) ==================== -->
+  <g transform="translate(30, 560)">
+    <rect class="tbl-box" width="290" height="285"/>
+    <rect class="tbl-hdr-audit" width="290" height="30" rx="5"/>
+    <text x="12" y="20" class="hdr-txt">9. audit_logs (Member 2 Core)</text>
+    <text x="12" y="48" class="pk-tag">PK</text><text x="38" y="48" class="col-txt">log_id</text><text x="278" y="48" class="type-txt">INT UNSIGNED</text>
+    <text x="12" y="68" class="fk-tag">FK</text><text x="38" y="68" class="col-txt">admin_id (nullable)</text><text x="278" y="68" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="88" class="col-txt">action_type</text><text x="278" y="88" class="type-txt">ENUM(5 types)</text>
+    <text x="38" y="108" class="col-txt">entity_type ('product','order')</text><text x="278" y="108" class="type-txt">ENUM</text>
+    <text x="38" y="128" class="col-txt">entity_id</text><text x="278" y="128" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="148" class="col-txt">target_label</text><text x="278" y="148" class="type-txt">VARCHAR(120)</text>
+    <text x="38" y="168" class="col-txt">field_changed</text><text x="278" y="168" class="type-txt">VARCHAR(50)</text>
+    <text x="38" y="188" class="col-txt">old_value</text><text x="278" y="188" class="type-txt">VARCHAR(255)</text>
+    <text x="38" y="208" class="col-txt">new_value</text><text x="278" y="208" class="type-txt">VARCHAR(255)</text>
+    <text x="38" y="228" class="col-txt">source_channel</text><text x="278" y="228" class="type-txt">ENUM</text>
+    <text x="38" y="248" class="col-txt">ip_address &amp; remarks</text><text x="278" y="248" class="type-txt">VARCHAR</text>
+    <text x="38" y="268" class="col-txt">created_at</text><text x="278" y="268" class="type-txt">TIMESTAMP</text>
+  </g>
+
+  <!-- ==================== TABLE 8: order_status_history ==================== -->
+  <g transform="translate(410, 730)">
+    <rect class="tbl-box" width="290" height="145"/>
+    <rect class="tbl-hdr" width="290" height="30" rx="5"/>
+    <text x="12" y="20" class="hdr-txt">8. order_status_history</text>
+    <text x="12" y="50" class="pk-tag">PK</text><text x="38" y="50" class="col-txt">history_id</text><text x="278" y="50" class="type-txt">INT UNSIGNED</text>
+    <text x="12" y="72" class="fk-tag">FK</text><text x="38" y="72" class="col-txt">order_id</text><text x="278" y="72" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="94" class="col-txt">old_status &rarr; new_status</text><text x="278" y="94" class="type-txt">VARCHAR(30)</text>
+    <text x="12" y="116" class="fk-tag">FK</text><text x="38" y="116" class="col-txt">changed_by (users)</text><text x="278" y="116" class="type-txt">INT UNSIGNED</text>
+    <text x="38" y="134" class="col-txt">remarks &amp; changed_at</text><text x="278" y="134" class="type-txt">TIMESTAMP</text>
+  </g>
+</svg>
+</div>
+
+<div class="legend">
+  <div><strong style="color:#D49B4B;">PK</strong> = Primary Key</div>
+  <div><strong style="color:#B8533E;">FK</strong> = Foreign Key</div>
+  <div><strong>UQ / UQ1</strong> = Unique / Composite Unique Constraint</div>
+  <div><strong style="color:#B8533E;">Terracotta Header</strong> = Many-to-Many (M:M) Associative Bridge Tables (<code>order_items</code>, <code>cart_items</code>)</div>
+  <div><strong style="color:#3A5F49;">Green Header</strong> = Admin Audit Trail (<code>audit_logs</code>)</div>
+</div>
+
+</body>
+</html>
