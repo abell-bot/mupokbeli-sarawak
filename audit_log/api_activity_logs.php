@@ -12,32 +12,23 @@
 
 declare(strict_types=1);
 
-session_start();
-header('Content-Type: application/json; charset=utf-8');
+require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/activity_logger.php';
 
 // ----------------------------------------------------------------------------
 // SERVER-SIDE ROLE ACCESS CONTROL (Section 5 Security Requirement)
 // Hiding a link is not security: reject non-admins with HTTP 403 Forbidden!
-// (Note: During local standalone testing before Member 3's login is merged,
-//  only localhost dev mode may preview if `?dev_preview=1` is disabled in prod.)
 // ----------------------------------------------------------------------------
 $isLoggedAdmin = isset($_SESSION['user_id'], $_SESSION['role']) && $_SESSION['role'] === 'admin';
 
 if (!$isLoggedAdmin) {
-    http_response_code(403);
-    echo json_encode([
+    json_out([
         'success' => false,
         'error'   => 'Access denied. Administrator privileges are required to view audit logs.',
-    ]);
-    exit;
+    ], 403);
 }
 
-require_once __DIR__ . '/db_connect_sample.php';
-require_once __DIR__ . '/activity_logger.php';
-
 try {
-    $pdo = getMupokBeliPDO();
-
     $filters = [
         'action_type' => $_GET['action_type'] ?? 'ALL',
         'entity_type' => $_GET['entity_type'] ?? 'ALL',
@@ -52,16 +43,15 @@ try {
     $result  = queryAuditLogs($pdo, $filters);
     $summary = getAuditLogSummary($pdo);
 
-    echo json_encode([
+    json_out([
         'success' => true,
         'summary' => $summary,
         'data'    => $result,
-    ]);
+    ], 200);
 } catch (Throwable $e) {
     error_log('Audit Log API Error: ' . $e->getMessage());
-    http_response_code(500);
-    echo json_encode([
+    json_out([
         'success' => false,
         'error'   => 'Unable to load activity logs at this moment. Please try again.',
-    ]);
+    ], 500);
 }

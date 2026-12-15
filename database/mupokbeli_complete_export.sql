@@ -593,25 +593,26 @@ INSERT INTO states (state_name, shipping_zone, base_shipping_rm) VALUES
 ('W.P. Putrajaya', 'Peninsular', 18.00);
 
 -- ----------------------------------------------------------------------------
--- 2. Seed All 8 Team Members + Lecturer Test Accounts
--- Default Demo Password for ALL seeded accounts below: Kraf@Sarawak2026
--- (Meets Section 5 rules: >=10 chars, uppercase, lowercase, number, symbol,
---  and hashed with real PHP PASSWORD_BCRYPT!)
+-- 2. Seed All 8 Team Members + Dedicated Lecturer Test Accounts
+-- Every account has its own uniquely salted PHP PASSWORD_BCRYPT hash:
+--   * Team Accounts (8 members)        : Kraf@Sarawak2026
+--   * Lecturer Admin (admin@mupokbeli.my)   : Admin@Mupok2026!
+--   * Lecturer Member (member@mupokbeli.my) : Member@Mupok2026!
 -- ----------------------------------------------------------------------------
 INSERT INTO users (full_name, email, phone, address_line, postcode, city, state_id, password_hash, role) VALUES
 -- Administrators (user_id 1..3)
-('Marcella Markus', 'marcella.104863@mupokbeli.my', '0128765432', 'Lot 88, Jalan Datuk Mohammad Musa', '94300', 'Kota Samarahan', 1, '$2y$10$cGniwQaWbTu.OKtcQwuzb.DkxAha3eIXXOaL5vS3NKOu6F/IYIzKu', 'admin'),
-('Hafiq Rashdan Bin Rashidi', 'hafiq.104284@mupokbeli.my', '0138899123', 'No. 14, Carpenter Street Heritage Row', '93000', 'Kuching', 1, '$2y$10$cGniwQaWbTu.OKtcQwuzb.DkxAha3eIXXOaL5vS3NKOu6F/IYIzKu', 'admin'),
-('MupokBeli Lecturer Admin', 'admin@mupokbeli.my', '0128002026', 'UNIMAS Faculty of Computer Science and IT', '94300', 'Kota Samarahan', 1, '$2y$10$cGniwQaWbTu.OKtcQwuzb.DkxAha3eIXXOaL5vS3NKOu6F/IYIzKu', 'admin'),
+('Marcella Markus', 'marcella.104863@mupokbeli.my', '0128765432', 'Lot 88, Jalan Datuk Mohammad Musa', '94300', 'Kota Samarahan', 1, '$2y$10$AxVwfANsjLXTrmDwhTbXreqULBlBlCZtSkW.oLzx3Z.FZNz1tq3Na', 'admin'),
+('Hafiq Rashdan Bin Rashidi', 'hafiq.104284@mupokbeli.my', '0138899123', 'No. 14, Carpenter Street Heritage Row', '93000', 'Kuching', 1, '$2y$10$G.uRpMyfSKIdrIsx01xuKe0JE1MfdeZoT6FjaedcLBxC0LdaCr/h6', 'admin'),
+('MupokBeli Lecturer Admin', 'admin@mupokbeli.my', '0128002026', 'UNIMAS Faculty of Computer Science and IT', '94300', 'Kota Samarahan', 1, '$2y$10$xlfWRt7iEeEQM3pOGKgcYuMvrn92f6jWuu0/v6UzKUR/RJ0E94MVO', 'admin'),
 
 -- Registered Members - Team Members & Lecturer Member Account (user_id 4..10)
-('Dhanushini A/P Balan', 'dhanushini.103867@mupokbeli.my', '0198123456', 'Lot 12, Jalan Muara Tuang, Taman Desa Ilmu', '94300', 'Kota Samarahan', 1, '$2y$10$cGniwQaWbTu.OKtcQwuzb.DkxAha3eIXXOaL5vS3NKOu6F/IYIzKu', 'member'),
-('Michelle Lahung Kerdua', 'michelle.104956@mupokbeli.my', '01123456789', 'Unit B-10-04, Residensi Universiti, Seksyen 13', '40100', 'Shah Alam', 13, '$2y$10$cGniwQaWbTu.OKtcQwuzb.DkxAha3eIXXOaL5vS3NKOu6F/IYIzKu', 'member'),
-('Zechariah Vieri Anak Sari', 'zechariah.106772@mupokbeli.my', '0145678901', 'No. 25, Jalan Tun Jugah, Tabuan Jaya', '93350', 'Kuching', 1, '$2y$10$cGniwQaWbTu.OKtcQwuzb.DkxAha3eIXXOaL5vS3NKOu6F/IYIzKu', 'member'),
-('Mohammad Haziq Iman Bin Rosli', 'haziq.105015@mupokbeli.my', '0168234567', 'Lot 402, Lorong Desa Senadin 3A', '98000', 'Miri', 1, '$2y$10$cGniwQaWbTu.OKtcQwuzb.DkxAha3eIXXOaL5vS3NKOu6F/IYIzKu', 'member'),
-('Mickellen Rengga Anak James Jamit', 'mickellen.104966@mupokbeli.my', '0178345678', 'No. 19, Lorong Pahlawan 7, Jaya Li Hua', '96000', 'Sibu', 1, '$2y$10$cGniwQaWbTu.OKtcQwuzb.DkxAha3eIXXOaL5vS3NKOu6F/IYIzKu', 'member'),
-('Muhammad Nabil bin Has', 'nabil.105258@mupokbeli.my', '0138456789', 'Lot 77, Taman Sri Perkasa, Matang Jaya', '93050', 'Kuching', 1, '$2y$10$cGniwQaWbTu.OKtcQwuzb.DkxAha3eIXXOaL5vS3NKOu6F/IYIzKu', 'member'),
-('MupokBeli Lecturer Member', 'member@mupokbeli.my', '0198002026', 'Lot 15, Taman Samarindah Baru', '94300', 'Kota Samarahan', 1, '$2y$10$cGniwQaWbTu.OKtcQwuzb.DkxAha3eIXXOaL5vS3NKOu6F/IYIzKu', 'member');
+('Dhanushini A/P Balan', 'dhanushini.103867@mupokbeli.my', '0198123456', 'Lot 12, Jalan Muara Tuang, Taman Desa Ilmu', '94300', 'Kota Samarahan', 1, '$2y$10$/uowFdSXowtRJT0FDXbafeNuT/R9McY8kPJ0e7.RuTJJCkIupR2/.', 'member'),
+('Michelle Lahung Kerdua', 'michelle.104956@mupokbeli.my', '01123456789', 'Unit B-10-04, Residensi Universiti, Seksyen 13', '40100', 'Shah Alam', 13, '$2y$10$Q/nETOAwhTZRVzI90WadYuJH.XK4lYmfMEBkUsTtZ6N6I3IKkga2e', 'member'),
+('Zechariah Vieri Anak Sari', 'zechariah.106772@mupokbeli.my', '0145678901', 'No. 25, Jalan Tun Jugah, Tabuan Jaya', '93350', 'Kuching', 1, '$2y$10$A8xt9EcMbQxHJ28JwU7QW.yqS77IUMHAiCiH4kJJ5xZ.fAsxT5OcC', 'member'),
+('Mohammad Haziq Iman Bin Rosli', 'haziq.105015@mupokbeli.my', '0168234567', 'Lot 402, Lorong Desa Senadin 3A', '98000', 'Miri', 1, '$2y$10$wTTmxyU81cJ11SGz9HTf3.oGf1BpkR93KajFsZX.UwK26VVWXReby', 'member'),
+('Mickellen Rengga Anak James Jamit', 'mickellen.104966@mupokbeli.my', '0178345678', 'No. 19, Lorong Pahlawan 7, Jaya Li Hua', '96000', 'Sibu', 1, '$2y$10$.bcoVkFRoYFosZiW41dJ/OqCuAJKG34X9waXTSrmwtZyKS4fZ6n7W', 'member'),
+('Muhammad Nabil bin Has', 'nabil.105258@mupokbeli.my', '0138456789', 'Lot 77, Taman Sri Perkasa, Matang Jaya', '93050', 'Kuching', 1, '$2y$10$7Sq12eVNXPDf5STPTpOFAO4gUKTLbAH6nOOG.LTqBlwAqqJKel8cq', 'member'),
+('MupokBeli Lecturer Member', 'member@mupokbeli.my', '0198002026', 'Lot 15, Taman Samarindah Baru', '94300', 'Kota Samarahan', 1, '$2y$10$MuQKlRBMeBpkJ50dZkKH4uwNelCDU2j4sNnAQ8Gy2l7y8jkltx.ey', 'member');
 
 -- ----------------------------------------------------------------------------
 -- 3. Seed 5 Sarawak Traditional Craft Categories (Brief requires >= 4)
