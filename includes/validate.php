@@ -41,6 +41,14 @@ function validate_product(array $data): array
         $errors[] = 'Stock must be a whole number from 0 to 9,999.';
     }
 
+    // Category: must be chosen (a number above 0)
+    $category_id = (int) ($data['category_id'] ?? 0);
+    if ($category_id <= 0) {
+        $errors[] = 'Please select a valid category.';
+    }
+
+
+
     return $errors;
 }
 
