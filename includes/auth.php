@@ -2,13 +2,32 @@
 // ============================================================================
 // MUPOK BELI: SARAWAK TRADITIONAL CRAFTS
 // TMN3223 Web Application Development - Final Assessment
-// Module Owner: Member 7 (Mohamad Haziq Iman Bin Rosli - 105015) - Admin Panel
-// Purpose: Admin login check and form security tokens
+// Purpose: Authentication, session protection, and CSRF security helpers
 // ============================================================================
-
 
 // Start session and load database connection
 require_once __DIR__ . '/bootstrap.php';
+
+// --- Member 3 (User Auth & Profile Helpers) ---
+
+// Make a secret token so nobody can submit fake forms
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+// Check if the form's secret token is valid
+function check_token($token) {
+    return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], (string)$token);
+}
+
+// Send guests to login.php if they try to open protected pages
+function must_login() {
+    if (empty($_SESSION['user_id'])) {
+        header("Location: login.php");
+        exit;
+    }
+}
+
 
 // Block users who are not logged in as admin
 function require_admin(): void
