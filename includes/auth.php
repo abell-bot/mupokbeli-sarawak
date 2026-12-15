@@ -16,7 +16,7 @@ function require_admin(): void
     $is_logged_in = isset($_SESSION['user_id']) && isset($_SESSION['role']);
     if (!$is_logged_in || $_SESSION['role'] !== 'admin') {
         http_response_code(403);
-        exit('Access denied.');
+        exit('Access denied.');        
     }
 }
 
@@ -36,7 +36,11 @@ function verify_csrf(): void
     $session_token = $_SESSION['csrf'] ?? '';
     $form_token = $_POST['csrf'] ?? '';
 
-    if (!hash_equals($session_token, $form_token)) {
+    if (
+        !is_string($session_token) || $session_token === '' ||
+        !is_string($form_token) || $form_token === '' ||
+        !hash_equals($session_token, $form_token)
+    ) {
         http_response_code(403);
         exit('Invalid form token.');
     }
