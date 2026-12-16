@@ -7,6 +7,10 @@
  * ============================================================================ */
 require __DIR__ . '/includes/bootstrap.php';
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 //Load active categories from database for the filter dropdown
 $categories = $pdo->query(
     "SELECT category_id, category_name FROM categories WHERE is_active = 1 ORDER BY category_name"
@@ -23,10 +27,12 @@ $keyword = trim((string) ($_GET['search'] ?? ''));
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Crafts - MupokBeli</title>
+    <meta name="csrf-token" content="<?= e($_SESSION['csrf_token'] ?? '') ?>">
 </head>
 <body>
 
-<p><a href="index.php">Home</a> | <a href="productlist.php">All crafts</a></p>
+<p><a href="index.php">Home</a> | <a href="productlist.php">All crafts</a> | <a href="cart.php">Cart</a></p>
+
 
 <h1>Sarawak Crafts</h1>
 
