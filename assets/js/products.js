@@ -1,6 +1,7 @@
 /* ============================================================================
  * MUPOKBELI SARAWAK TRADITIONAL CRAFTS
  * Module Owner : Member 4 (Zechariah Vieri anak Sari - 106772)
+ * Integrated By: Member 5 (Mickellen Rengga anak James Jamit - 104966) - Add-to-Cart API hook
  * File         : assets/js/products.js
  * Purpose      : Add AJAX live search,filters and page numbers
  * ============================================================================ */
@@ -91,6 +92,46 @@ function showProducts(products) {
         card.appendChild(name);
         card.appendChild(category);
         card.appendChild(price);
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+
+        const statusText = document.createElement('span');
+        statusText.style.marginLeft = '8px';
+
+        if (Number(p.stock) > 0) {
+            addBtn.textContent = 'Add to Cart';
+            addBtn.addEventListener('click', async function () {
+                const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+                const csrfToken = csrfMeta ? csrfMeta.content : '';
+
+                const res = await fetch('cart_api.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': csrfToken
+                    },
+                    body: JSON.stringify({
+                        action: 'add',
+                        product_id: Number(p.product_id),
+                        quantity: 1
+                    })
+                });
+
+                const result = await res.json();
+                if (result.success) {
+                    statusText.innerHTML = 'Added! <a href="cart.php">View Cart</a>';
+                } else {
+                    statusText.textContent = result.message || 'Could not add item.';
+                }
+            });
+        } else {
+            addBtn.textContent = 'Out of Stock';
+            addBtn.disabled = true;
+        }
+
+        card.appendChild(addBtn);
+        card.appendChild(statusText);
         productList.appendChild(card);
     }
 }
