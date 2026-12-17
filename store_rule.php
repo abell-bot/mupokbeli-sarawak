@@ -1,4 +1,3 @@
-
 <?php
 /* ================================================================================
  * MUPOK BELI SARAWAK TRADITIONAL CRAFTS
@@ -25,6 +24,9 @@ function evaluateStoreRules(
         $price = (float)$item['price'];
         $stock = (int)$item['stock'];
         $name  = $item['product_name'];
+        if (isset($item['is_available']) && !(int)$item['is_available']) {
+            $errors[] = $name . ' is no longer available.';
+        }
 
         // RULE 1: Strict Stock & Per-Item Craft Cap (1 to min(stock, 5))
         if ($qty < 1 || $qty > $stock) {
