@@ -95,7 +95,8 @@ if ($action === 'add' || $action === 'update') {
     }
 
     $newQty = ($action === 'add') ? (($_SESSION['cart'][$productId] ?? 0) + $qty) : $qty;
-    $maxAllowed = min((int)$product['stock'], 5);
+    $itemCap    = ((float)$product['price'] > 200.00) ? 2 : 5;
+    $maxAllowed = min((int)$product['stock'], $itemCap);
 
     if ($newQty < 1 || $newQty > $maxAllowed) {
         http_response_code(400);
