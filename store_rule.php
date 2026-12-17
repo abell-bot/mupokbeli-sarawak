@@ -38,6 +38,14 @@ function evaluateStoreRules(
             $label = ($price > 200.00) ? "high-value item (above RM 200.00)" : "handcrafted item";
             $errors[] = "Maximum purchase limit is {$maxCap} units per {$label} ('{$name}').";
         }
+
+        $lineTotal = round($price * $qty, 2);
+        $subtotal += $lineTotal;
+        $totalUnits += $qty;
+
+        if ($item['category_slug'] === 'pua-kumbu-textiles') {
+            $puaKumbuUnits += $qty;
+        }
     }
 
     // RULE 2: Minimum Order Subtotal (RM 25.00) required for checkout
