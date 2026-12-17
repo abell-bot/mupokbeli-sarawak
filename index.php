@@ -38,7 +38,19 @@ $newest = $pdo->query(
 </head>
 <body>
 
-<p><a href="index.php">Home</a> | <a href="productlist.php">All crafts</a></p>
+<nav aria-label="Main navigation">
+    <a href="index.php">Home</a> |
+    <a href="productlist.php">All crafts</a> |
+    <a href="cart.php">Cart</a>
+    <?php if (!empty($_SESSION['user_id'])): ?>
+        | <a href="order_history.php">Order History</a>
+        | <a href="profile.php">My Profile</a>
+        | <a href="logout.php">Logout</a>
+    <?php else: ?>
+        | <a href="login.php">Login</a>
+        | <a href="register.php">Register</a>
+    <?php endif; ?>
+</nav>
 
 <h1>MupokBeli</h1>
 <p>Authentic Sarawak traditional crafts, delivered across Malaysia.</p>
