@@ -40,25 +40,16 @@ if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = []; // [product_id => quantity]
 }
 
-
 // Synchronise logged-in customer's cart with the database
 if (!empty($_SESSION['user_id'])) {
-
-    $stmt = $pdo->prepare(
-        "SELECT product_id, quantity
-         FROM cart_items
-         WHERE user_id = ?"
-    );
-
+    $stmt = $pdo->prepare("SELECT product_id, quantity FROM cart_items WHERE user_id = ?");
     $stmt->execute([$_SESSION['user_id']]);
+    $dbRows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // Clear outdated session cart records
-    $_SESSION['cart'] = [];
-
-    // Reload the latest cart records from the database
-    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
-        $_SESSION['cart'][(int)$row['product_id']] =
-            (int)$row['quantity'];
+    if (!empty($dbRows)) {
+        foreach ($dbRows as $row) {
+            $_SESSION['cart'][(int)$row['product_id']] = (int)$row['quantity'];
+        }
     }
 }
 
