@@ -460,8 +460,11 @@ try {
     // Load reusable email sending function
     require_once __DIR__ . '/includes/mailer.php';
 
-    // Private SMTP configuration path
-    $smtpPath = '/Applications/XAMPP/xamppfiles/mupokbeli-private/smtp.php';
+    
+// Portable private SMTP configuration path
+$smtpPath = getenv('MUPOKBELI_SMTP_CONFIG')
+    ?: dirname(__DIR__, 2) . '/mupokbeli-private/smtp.php';
+
 
     // Verify SMTP configuration accessibility
     if (!is_readable($smtpPath)) {
