@@ -1,4 +1,3 @@
-
 <?php
 // Order History
 
@@ -6,6 +5,7 @@ require_once __DIR__ . '/includes/auth.php';
 
 // Ensure the customer is logged in
 must_login();
+header('Cache-Control: no-store');
 
 // Retrieve logged-in customer ID
 $user_id = (int) $_SESSION['user_id'];
@@ -21,7 +21,7 @@ $stmt = $pdo->prepare("
         created_at
     FROM orders
     WHERE user_id = ?
-    ORDER BY created_at DESC
+    ORDER BY created_at DESC, order_id DESC
 ");
 
 $stmt->execute([$user_id]);

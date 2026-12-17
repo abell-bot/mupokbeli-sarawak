@@ -1,4 +1,3 @@
-
 <?php
 //Order Receipt
 
@@ -6,6 +5,7 @@ require_once __DIR__ . '/includes/auth.php';
 
 // Ensure customer is logged in
 must_login();
+header('Cache-Control: no-store');
 
 $user_id = (int) $_SESSION['user_id'];
 
@@ -308,3 +308,4 @@ $isPaid = in_array(
 </body>
 
 </html>
+
