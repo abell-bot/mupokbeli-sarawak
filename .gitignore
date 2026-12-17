@@ -1,3 +1,12 @@
 /vendor/
-config/smtp.php
+/config/config.php
+/config/smtp.php
+/test_order_email.php
+/test_email.php
+/test_smtp.php
+/test_smtp_access.php
 .env
+.DS_Store
+__MACOSX/
+*.log
+*.bak
