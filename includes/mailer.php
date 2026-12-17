@@ -1,35 +1,3 @@
-<?php
-// Member 6 - Automatic order receipt (Mailtrap Sandbox).
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
-
-require_once __DIR__ . '/../vendor/autoload.php';
-require_once __DIR__ . '/send_receipt.php';
-
-/** Retry only connection/TLS/authentication, before transmitting any message. */
-function connectReceiptSmtp(PHPMailer $mail, string $orderNumber): bool
-{
-    for ($attempt = 1; $attempt <= 2; $attempt++) {
-        try {
-            if ($mail->smtpConnect()) {
-                return true;
-            }
-            error_log("Receipt SMTP connection attempt {$attempt} failed for {$orderNumber}.");
-        } catch (Throwable $e) {
-            error_log("Receipt SMTP connection attempt {$attempt} failed for {$orderNumber}: " . $e->getMessage());
-        }
-
-        // A fresh SMTP object avoids reusing a partial TLS/authentication state.
-        $mail->getSMTPInstance()->close();
-        if ($attempt < 2) {
-            $smtp = new SMTP();
-            $smtp->Timelimit = $mail->Timeout;
-            $mail->setSMTPInstance($smtp);
-            sleep(1);
-        }
-    }
-    return false;
-}
 
 function sendOrderReceipt(array $order, array $orderItems, array $config): bool
 {
@@ -93,3 +61,4 @@ function sendOrderReceipt(array $order, array $orderItems, array $config): bool
         $mail->getSMTPInstance()->close();
     }
 }
+
