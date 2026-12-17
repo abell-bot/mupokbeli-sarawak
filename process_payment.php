@@ -22,6 +22,44 @@ verify_csrf();
 // Retrieve customer ID
 $user_id = (int) $_SESSION['user_id'];
 
+// Prevent repeated checkout submissions
+
+$submittedToken = $_POST['checkout_request_token'] ?? '';
+$completed = $_SESSION['last_completed_checkout'] ?? [];
+$activeCheckout = $_SESSION['checkout_request'] ?? [];
+
+if (!is_string($submittedToken) || $submittedToken === '') {
+    http_response_code(400);
+    exit('Invalid checkout request.');
+}
+
+// Redirect repeated successful payment requests
+if (
+    (int) ($completed['user_id'] ?? 0) === $user_id &&
+    hash_equals($completed['token'] ?? '', $submittedToken)
+) {
+    $completedOrderId = (int) $completed['order_id'];
+
+    $confirmation = $_SESSION['payment_confirmation'] ?? [];
+
+    $destination =
+        (int) ($confirmation['orderId'] ?? 0) === $completedOrderId
+        ? 'payment_success.php?id='
+        : 'receipt.php?id=';
+
+    header('Location: ' . $destination . $completedOrderId, true, 303);
+    exit;
+}
+
+// Validate the active checkout request
+if (
+    (int) ($activeCheckout['user_id'] ?? 0) !== $user_id ||
+    !hash_equals($activeCheckout['token'] ?? '', $submittedToken)
+) {
+    header('Location: checkout.php', true, 303);
+    exit;
+}
+
 // Retrieve selected payment method
 $paymentMethod = $_POST['payment_method'] ?? '';
 
@@ -417,11 +455,26 @@ try {
         }
     }
 
-    // Commit all database changes
-    $pdo->commit();
+ 
+// Commit all database changes
+$pdo->commit();
 
-    // Clear applied promo code after successful payment
-    unset($_SESSION['promo_code']);
+// Mark this checkout request as successfully processed
+$_SESSION['last_completed_checkout'] = [
+    'token' => $submittedToken,
+    'user_id' => $user_id,
+    'order_id' => $orderId
+];
+
+// Prevent reuse of the completed checkout token
+unset($_SESSION['checkout_request']);
+
+// Clear session shopping cart after successful payment
+unset($_SESSION['cart']);
+
+// Clear applied promo code after successful payment
+unset($_SESSION['promo_code']);
+
 
 } catch (Throwable $e) {
 
@@ -452,394 +505,48 @@ try {
 // ================================================
 
 $emailSent = false;
-
 $emailOrder = [];
-
 try {
-
-    // Load reusable email sending function
-    require_once __DIR__ . '/includes/mailer.php';
-
-    
-// Portable private SMTP configuration path
-$smtpPath = getenv('MUPOKBELI_SMTP_CONFIG')
-    ?: dirname(__DIR__, 2) . '/mupokbeli-private/smtp.php';
-
-
-    // Verify SMTP configuration accessibility
-    if (!is_readable($smtpPath)) {
-
-        throw new RuntimeException(
-            'SMTP configuration is unavailable.'
-        );
-    }
-
-    // Load private SMTP configuration
-    $smtpConfig = require $smtpPath;
-
-    // Validate SMTP configuration
-    if (!is_array($smtpConfig)) {
-
-        throw new RuntimeException(
-            'Invalid SMTP configuration.'
-        );
-    }
-
-    // Verify required SMTP configuration fields
-    $requiredSmtpFields = [
-        'host',
-        'port',
-        'username',
-        'password',
-        'from_email',
-        'from_name'
-    ];
-
-    foreach ($requiredSmtpFields as $field) {
-
-        if (
-            !isset($smtpConfig[$field])
-            || trim((string) $smtpConfig[$field]) === ''
-        ) {
-
-            throw new RuntimeException(
-                'Incomplete SMTP configuration.'
-            );
-        }
-    }
-
-    // Retrieve committed order information
-    $emailOrderStmt = $pdo->prepare("
-        SELECT
-            o.*,
-            u.email,
-            s.state_name
-        FROM orders o
-        JOIN users u
-            ON o.user_id = u.user_id
-        JOIN states s
-            ON o.state_id = s.state_id
-        WHERE o.order_id = ?
-          AND o.user_id = ?
-    ");
-
-    $emailOrderStmt->execute([
-        $orderId,
-        $user_id
-    ]);
-
-    $emailOrder = $emailOrderStmt->fetch(
-        PDO::FETCH_ASSOC
-    );
-
-    // Verify order information
-    if (!$emailOrder) {
-
-        throw new RuntimeException(
-            'Order information not found for email receipt.'
-        );
-    }
-
-    // Validate customer email address
-    if (!filter_var(
-        $emailOrder['email'],
-        FILTER_VALIDATE_EMAIL
-    )) {
-
-        throw new RuntimeException(
-            'Invalid customer email address.'
-        );
-    }
-
-    // Retrieve purchased order items
-    $emailItemsStmt = $pdo->prepare("
-        SELECT
-            product_name_snapshot,
-            unit_price,
-            quantity,
-            line_total
-        FROM order_items
-        WHERE order_id = ?
-        ORDER BY order_item_id ASC
-    ");
-
-    $emailItemsStmt->execute([$orderId]);
-
-    $emailOrderItems = $emailItemsStmt->fetchAll(
-        PDO::FETCH_ASSOC
-    );
-
-    // Verify purchased products
-    if (empty($emailOrderItems)) {
-
-        throw new RuntimeException(
-            'No purchased products found.'
-        );
-    }
-
-    // Automatically send order receipt
-    $emailSent = sendOrderReceipt(
-        $emailOrder,
-        $emailOrderItems,
-        $smtpConfig
-    );
-
+    require_once __DIR__ . '/includes/order_email.php';
+    $emailResult = sendCommittedOrderReceipt($pdo, $orderId, $user_id);
+    $emailSent = $emailResult['sent'];
+    $emailOrder = ['email' => $emailResult['email']];
 } catch (Throwable $emailError) {
-
-    // Email failure must not cancel confirmed order
-    error_log(
-        'Automatic receipt email failed for order '
-        . $orderId
-        . ': '
-        . $emailError->getMessage()
-    );
-
-    $emailSent = false;
+    // The committed order remains valid even if receipt delivery fails.
+    error_log('Automatic receipt email failed for order ' . $orderId . ': ' . $emailError->getMessage());
 }
 
 // ================================================
-// SUCCESSFUL PAYMENT INTERFACE
+// SAVE PAYMENT CONFIRMATION AND REDIRECT
 // ================================================
-?>
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Payment Successful</title>
-</head>
-
-<body>
-
-<h1>Payment Successful</h1>
-
-<p>Your simulated payment has been completed successfully.</p>
-
-<h2>Validation Status</h2>
-
-<p>Authentication: Successful</p>
-
-<p>CSRF Verification: Successful</p>
-
-<p>Payment Method Validation: Successful</p>
-
-<p>Customer Information: Verified</p>
-
-<p>Shopping Cart: Verified</p>
-
-<p>Stock and Product Availability: Verified</p>
-
-<p>Business Rules: Verified</p>
-
-<hr>
-
-<h2>Customer Information</h2>
-
-<p>
-    Customer ID:
-    <?= $user_id ?>
-</p>
-
-<p>
-    Customer Name:
-    <?= payment_escape($customer['full_name']) ?>
-</p>
-
-<p>
-    Payment Method:
-    <?= payment_escape($paymentMethod) ?>
-</p>
-
-<p>
-    Number of Purchased Products:
-    <?= count($cartItems) ?>
-</p>
-
-<p>
-    Total Purchased Quantity:
-    <?= array_sum(array_column($cartItems, 'quantity')) ?>
-</p>
-
-<hr>
-
-<h2>Generated Order Information</h2>
-
-<p>
-    Order ID:
-    <?= $orderId ?>
-</p>
-
-<p>
-    Order Number:
-    <?= payment_escape($orderNumber) ?>
-</p>
-
-<p>
-    Payment Reference:
-    <?= payment_escape($paymentReference) ?>
-</p>
-
-<p>
-    Payment Status:
-    Successful (Simulation Only)
-</p>
-
-<p>
-    Order Status:
-    Confirmed
-</p>
-
-<hr>
-
-<h2>Purchased Products</h2>
-
-<table border="1" cellpadding="10" cellspacing="0">
-
-    <thead>
-
-        <tr>
-            <th>Product Name</th>
-            <th>Unit Price (RM)</th>
-            <th>Quantity</th>
-            <th>Subtotal (RM)</th>
-        </tr>
-
-    </thead>
-
-    <tbody>
-
-    <?php foreach ($cartItems as $item): ?>
-
-        <tr>
-
-            <td>
-                <?= payment_escape($item['product_name']) ?>
-            </td>
-
-            <td>
-                <?= number_format($item['price'], 2) ?>
-            </td>
-
-            <td>
-                <?= (int) $item['quantity'] ?>
-            </td>
-
-            <td>
-                <?= number_format($item['line_total'], 2) ?>
-            </td>
-
-        </tr>
-
-    <?php endforeach; ?>
-
-    </tbody>
-
-</table>
-
-<hr>
-
-<h2>Verified Payment Summary</h2>
-
-<p>
-    Subtotal:
-    RM <?= number_format($subtotal, 2) ?>
-</p>
-
-<p>
-    Bundle Discount:
-    RM <?= number_format($bundleDiscount, 2) ?>
-</p>
-
-<p>
-    Promo Discount:
-    RM <?= number_format($promoDiscount, 2) ?>
-</p>
-
-<p>
-    Total Discount:
-    RM <?= number_format($discount, 2) ?>
-</p>
-
-<p>
-    Shipping Fee:
-    RM <?= number_format($shippingFee, 2) ?>
-</p>
-
-<h3>
-    Total Payment:
-    RM <?= number_format($totalAmount, 2) ?>
-</h3>
-
-<hr>
-
-<h2>Database Transaction Status</h2>
-
-<p>Order successfully saved to the database.</p>
-
-<p>Purchased products successfully recorded.</p>
-
-<p>Product stock successfully updated.</p>
-
-<p>Purchased shopping cart items successfully removed.</p>
-
-<p>Database transaction successfully committed.</p>
-
-<hr>
-
-<h2>Email Receipt Status</h2>
-
-<?php if ($emailSent): ?>
-
-    <p style="color: green;">
-        Order receipt email successfully sent.
-    </p>
-
-    <p>
-        Recipient Email:
-        <?= payment_escape($emailOrder['email']) ?>
-    </p>
-
-    <p>
-        This receipt was sent using the academic
-        email testing environment.
-    </p>
-
-<?php else: ?>
-
-    <p style="color: orange;">
-        Unable to send the order receipt email.
-    </p>
-
-    <p>
-        Your payment remains successful and your
-        order has been saved.
-    </p>
-
-    <p>
-        You can still view and print your receipt
-        from your order history.
-    </p>
-
-<?php endif; ?>
-
-<hr>
-
-<a href="receipt.php?id=<?= $orderId ?>">
-    View Receipt
-</a>
-
-&nbsp; | &nbsp;
-
-<a href="order_history.php">
-    View Order History
-</a>
-
-&nbsp; | &nbsp;
-
-<a href="productlist.php">
-    Continue Shopping
-</a>
-
-</body>
-</html>
+$_SESSION['payment_confirmation'] = [
+    'user_id' => $user_id,
+    'customer' => ['full_name' => $customer['full_name']],
+    'paymentMethod' => $paymentMethod,
+    'cartItems' => $cartItems,
+
+    'orderId' => $orderId,
+    'orderNumber' => $orderNumber,
+    'paymentReference' => $paymentReference,
+
+    'subtotal' => $subtotal,
+    'bundleDiscount' => $bundleDiscount,
+    'promoDiscount' => $promoDiscount,
+    'discount' => $discount,
+    'shippingFee' => $shippingFee,
+    'totalAmount' => $totalAmount,
+
+    'emailSent' => $emailSent,
+    'emailOrder' => $emailOrder
+];
+
+// Redirect using the Post/Redirect/Get pattern
+
+header(
+    'Location: payment_success.php?id=' . $orderId,
+    true,
+    303
+);
+
+exit;
