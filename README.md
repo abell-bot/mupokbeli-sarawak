@@ -46,3 +46,5 @@ Do not upload actual SMTP credentials to GitHub.
 If email delivery fails, the confirmed order remains saved, and customers can still access their printable receipts through Order History.
 
 All payments and email delivery are simulated for academic purposes.
+
+For detailed Member 6 installation and testing instructions, see [Member 6 Setup Guide](member6.md).
