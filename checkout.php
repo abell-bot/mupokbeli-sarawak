@@ -5,6 +5,7 @@ require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/store_rule.php';
 
 must_login();
+header('Cache-Control: no-store');
 
 $user_id = (int) $_SESSION['user_id'];
 
@@ -302,8 +303,23 @@ function checkout_escape($value) {
 
     <p>Please select your preferred payment method.</p>
 
+    
+<?php
+$_SESSION['checkout_request'] = [
+    'token' => bin2hex(random_bytes(32)),
+    'user_id' => (int) $_SESSION['user_id']
+];
+?> 
+    
+    <form action="process_payment.php"
+      method="POST"
+      id="paymentForm">
 
-    <form action="process_payment.php" method="POST">
+    
+<input type="hidden"
+       name="checkout_request_token"
+       value="<?= checkout_escape($_SESSION['checkout_request']['token']) ?>">
+
 
     <input type="hidden"
            name="csrf"
@@ -370,6 +386,30 @@ function checkout_escape($value) {
         </button>
 
     </form>
+
+
+<script>
+document.getElementById('paymentForm')
+    .addEventListener('submit', function (event) {
+
+        const button = this.querySelector(
+            'button[type="submit"]'
+        );
+
+        if (this.dataset.submitted === 'true') {
+            event.preventDefault();
+            return;
+        }
+
+        this.dataset.submitted = 'true';
+
+        if (button) {
+            button.disabled = true;
+            button.textContent = 'Processing Payment...';
+        }
+    });
+</script>
+
 
 <?php endif; ?>
 
