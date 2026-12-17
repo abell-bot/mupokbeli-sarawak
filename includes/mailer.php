@@ -1,5 +1,5 @@
 <?php
-// Automatic order receipt (Mailtrap Sandbox).
+// Member 6 - Automatic order receipt (Mailtrap Sandbox).
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 
@@ -47,8 +47,8 @@ function sendOrderReceipt(array $order, array $orderItems, array $config): bool
         $mail->SMTPSecure = $mail->Port === 465
             ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
         // Keep TLS certificate and host verification enabled (OpenSSL defaults).
-        $mail->Timeout = 20;
-        $mail->getSMTPInstance()->Timelimit = 20;
+        $mail->Timeout = 60;
+        $mail->getSMTPInstance()->Timelimit = 60;
         $mail->SMTPDebug = 0;
         $mail->CharSet = 'UTF-8';
         $mail->setFrom($config['from_email'], $config['from_name']);
@@ -65,7 +65,29 @@ function sendOrderReceipt(array $order, array $orderItems, array $config): bool
         // that the message was accepted even when the client reports failure.
         return $mail->send();
     } catch (Throwable $e) {
-        error_log('Order receipt email sending failed for ' . $orderNumber . ': ' . $e->getMessage());
+        // Capture the server response before closing the connection.
+        // Do not log SMTP transcripts, message bodies or credentials.
+        $smtpError = $mail->getSMTPInstance()->getError();
+        $diagnostic = [
+            'stage' => $smtpError['error'] ?? '',
+            'smtp_code' => $smtpError['smtp_code'] ?? '',
+            'enhanced_code' => $smtpError['smtp_code_ex'] ?? '',
+            'detail' => $smtpError['detail'] ?? '',
+            'exception' => $e->getMessage(),
+        ];
+        foreach ($diagnostic as &$value) {
+            $value = (string) $value;
+            foreach ([$config['username'] ?? '', $config['password'] ?? '',
+                $config['from_email'] ?? '', $order['email'] ?? ''] as $secret) {
+                if ((string) $secret !== '') {
+                    $value = str_replace((string) $secret, '[redacted]', $value);
+                }
+            }
+            $value = substr($value, 0, 500);
+        }
+        unset($value);
+        error_log('Receipt SMTP diagnostic for ' . $orderNumber . ': '
+            . json_encode($diagnostic, JSON_INVALID_UTF8_SUBSTITUTE));
         return false;
     } finally {
         $mail->getSMTPInstance()->close();
