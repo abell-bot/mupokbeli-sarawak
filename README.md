@@ -29,7 +29,7 @@ Create an `smtp.php` file inside the private folder:
 
 return [
     'host' => 'sandbox.smtp.mailtrap.io',
-    'port' => 2525,
+    'port' => 587,
     'username' => 'YOUR_SMTP_USERNAME',
     'password' => 'YOUR_SMTP_PASSWORD',
     'from_email' => 'noreply@mupokbeli.example',
