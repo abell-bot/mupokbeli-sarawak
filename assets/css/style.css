@@ -1,0 +1,673 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap');
+
+/* ============================================================================
+ * Member 8 — Dhanushini A/P Balan (103867)
+ * Purpose: MupokBeli storefront styling matched to the Sarawak pot emblem
+ *          palette (indigo, terracotta, ochre gold, forest green) and
+ *          condensed serif + sans-serif typography.
+ * ============================================================================ */
+
+:root {
+  --bg-page: #faf8f4;
+  --bg-card: #ffffff;
+  --bg-stone: #f2eee6;
+  --ink: #262c52;
+  --ink-soft: #4e5368;
+  --ink-muted: #767885;
+  --terracotta: #b64b2e;
+  --terracotta-dark: #8e361e;
+  --gold: #c9963b;
+  --forest: #3b6647;
+  --line: #e2dcd0;
+  --line-strong: #c9c0ae;
+  --err: #8e361e;
+  --err-bg: #fdecea;
+  --radius: 3px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+  font: 400 1rem/1.65 "Jost", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background-color: var(--bg-page);
+}
+
+h1, h2, h3 {
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  margin: 2rem 0 0.55rem;
+}
+
+body.home::before {
+  content: none;
+}
+
+body.home h1::before {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 0.65rem;
+  background: #ffffff url("../images/logo/favicon.png") no-repeat center / 64px 64px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+h1 + p {
+  text-align: center;
+  color: var(--ink-soft);
+  max-width: 620px;
+  margin: 0 auto 1.75rem;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin: 2.85rem 0 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0.35rem 0;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+a:hover {
+  color: var(--terracotta);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Navigation Bar */
+nav[aria-label="Main navigation"],
+body > p:has(> a[href="index.php"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.45rem;
+  margin-inline: calc(50% - 50vw);
+  padding: 0.85rem 1.25rem;
+  background: var(--bg-card);
+  border-bottom: 2px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+nav[aria-label="Main navigation"] a,
+body > p:has(> a[href="index.php"]) a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.35rem;
+  color: var(--ink);
+  border-bottom: 2px solid transparent;
+}
+
+nav[aria-label="Main navigation"] a:hover,
+body > p:has(> a[href="index.php"]) a:hover {
+  color: var(--terracotta);
+  border-bottom-color: var(--terracotta);
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* Search & Forms */
+form {
+  max-width: 560px;
+  margin: 1.25rem auto 1.5rem;
+}
+
+form[action="productlist.php"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg-card);
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+form[action="productlist.php"] label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+form[action="productlist.php"] input[type="text"] {
+  flex: 1 1 220px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  padding: 0.45rem 0.5rem;
+}
+
+form[action="productlist.php"] button {
+  margin: 0;
+  min-height: 40px;
+  padding: 0.45rem 1.25rem;
+}
+
+label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0.85rem 0 0.3rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.62rem 0.75rem;
+  font: 400 0.95rem/1.4 "Jost", sans-serif;
+  color: var(--ink);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+button {
+  min-height: 44px;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.4rem;
+  font: 500 0.78rem/1 "Jost", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.alert, #cart-alert:not(:empty), #cart-feedback:not(:empty) {
+  padding: 0.75rem 1rem;
+  background: var(--err-bg);
+  color: var(--err);
+  border: 1px solid #e6b8b5;
+  border-radius: var(--radius);
+}
+
+/* Category & Product Grids */
+#categories, #newest, #product-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+}
+
+.category-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--forest);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.15rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 20px rgba(38, 44, 82, 0.06);
+}
+
+.category-card p:last-child {
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--terracotta);
+}
+
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 20px rgba(38, 44, 82, 0.06);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--bg-stone);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 0.65rem;
+}
+
+.category, .stock {
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0.15rem 0 0;
+}
+
+.price {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--terracotta-dark);
+  margin: 0.35rem 0 0.5rem;
+}
+
+.product-card button {
+  margin-top: auto;
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.product-card button:hover {
+  background: var(--terracotta);
+  color: #ffffff;
+  border-color: var(--terracotta);
+}
+
+/* Filters, Pagination & Tables */
+#filters {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+#filters > :first-child {
+  margin-top: 0;
+}
+
+#message {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+#pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 2.25rem;
+}
+
+#pagination button {
+  margin: 0;
+  min-width: 42px;
+  padding: 0.45rem 0.8rem;
+}
+
+#product-detail {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+#product-detail h1 {
+  text-align: left;
+  margin: 0;
+}
+
+.cart-container {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cart-rules-box, .cart-totals {
+  padding: 1.15rem 1.35rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+}
+
+th, td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  background: var(--bg-stone);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  table { display: block; overflow-x: auto; }
+}
+
+@media (min-width: 640px) {
+  #categories, #newest, #product-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  #newest, #product-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body:is(.shop, :has(> #product-list)) {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    column-gap: 2rem;
+    grid-template-rows: auto auto 1fr auto;
+    align-content: start;
+  }
+
+  body:is(.shop, :has(> #product-list)) > nav[aria-label="Main navigation"],
+  body:is(.shop, :has(> #product-list)) > p:has(> a[href="index.php"]) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  body:is(.shop, :has(> #product-list)) > h1 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  body:is(.shop, :has(> #product-list)) > #filters {
+    grid-column: 1;
+    grid-row: 3 / 5;
+    align-self: start;
+  }
+
+  body:is(.shop, :has(> #product-list)) > #message {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0 0 0.75rem;
+  }
+
+  body:is(.shop, :has(> #product-list)) > #product-list {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  body:is(.shop, :has(> #product-list)) > #pagination {
+    grid-column: 2;
+    grid-row: 5;
+  }
+
+  #product-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+}
+
+/* ============================================================================
+ * DESIGN POLISH (appended by Member 8). Everything below overrides the rules
+ * above, so delete this whole block to go back to the previous look.
+ * Icons: Feather Icons (MIT licence), drawn as CSS masks, no image files.
+ * ============================================================================ */
+
+/* ---- Navigation: icon above each label, no "|" separators ---------------- */
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) { font-size: 0; }               /* hides the "|" text between links */
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a {
+  font-size: 0.74rem;
+  min-width: 64px;
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--ic) center / contain no-repeat;
+          mask: var(--ic) center / contain no-repeat;
+}
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a[href="index.php"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E"); }
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a[href="productlist.php"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3C/svg%3E"); }
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a[href="cart.php"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1'/%3E%3Ccircle cx='20' cy='21' r='1'/%3E%3Cpath d='M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6'/%3E%3C/svg%3E"); }
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a[href="login.php"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4'/%3E%3Cpolyline points='10 17 15 12 10 7'/%3E%3Cline x1='15' y1='12' x2='3' y2='12'/%3E%3C/svg%3E"); }
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a[href="register.php"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cline x1='19' y1='8' x2='19' y2='14'/%3E%3Cline x1='22' y1='11' x2='16' y2='11'/%3E%3C/svg%3E"); }
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a[href="order_history.php"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='8' y1='13' x2='16' y2='13'/%3E%3Cline x1='8' y1='17' x2='16' y2='17'/%3E%3C/svg%3E"); }
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a[href="profile.php"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E"); }
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a[href="logout.php"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E"); }
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a[href="admin/dashboard.php"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='20' x2='18' y2='10'/%3E%3Cline x1='12' y1='20' x2='12' y2='4'/%3E%3Cline x1='6' y1='20' x2='6' y2='14'/%3E%3C/svg%3E"); }
+
+/* ---- Home page ------------------------------------------------------------ */
+form[action="productlist.php"] + p { text-align: center; margin-top: -0.5rem; }
+form[action="productlist.php"] + p a {
+  border-bottom: 1px solid var(--terracotta);
+  color: var(--terracotta);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* 5 categories: keep the last row centred instead of leaving a gap */
+#categories { display: flex; flex-wrap: wrap; justify-content: center; }
+#categories > .category-card { flex: 0 1 calc((100% - 1rem) / 2); position: relative; }
+@media (min-width: 640px) {
+  #categories { gap: 1.5rem; }
+  #categories > .category-card { flex-basis: calc((100% - 3rem) / 3); }
+}
+/* the whole category card is clickable, not just the title */
+.category-card h3 a::after { content: ""; position: absolute; inset: 0; }
+
+/* ---- Product detail: photo left, ALL text stacked on the right ------------ */
+#product-detail h1::before { display: none; }       /* no emblem above the title */
+#product-detail > img {
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-inline: auto;
+  background: var(--bg-stone);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#product-detail > :not(img) { text-align: left; }
+#product-detail .description { line-height: 1.8; color: var(--ink-soft); margin: 0.75rem 0 0; }
+#product-detail .price { font-size: 1.5rem; margin: 0.25rem 0 0; }
+#product-detail .add-to-cart-box {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#product-detail .add-to-cart-box #qty { max-width: 120px; }
+
+@media (min-width: 900px) {
+  #product-detail {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: repeat(5, min-content) 1fr;
+    column-gap: 3rem;
+    row-gap: 0.6rem;
+    align-items: start;
+  }
+  #product-detail > img { grid-column: 1; grid-row: 1 / -1; margin-inline: 0; max-width: none; }
+  #product-detail > :not(img) { grid-column: 2; }
+}
+
+/* ============================================================================
+ * AUTH PAGES + CURRENT MENU ITEM + SHOW/HIDE PASSWORD (appended by Member 8)
+ * Delete this block to go back to the previous look.
+ * ============================================================================ */
+
+/* Consistent nav height & active underline across all storefront pages */
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) {
+  align-items: stretch;
+  line-height: 1;
+}
+
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a {
+  justify-content: center;
+  min-height: 44px;
+}
+
+:is(nav[aria-label="Main navigation"], body > p:has(> a[href="index.php"])) a[aria-current="page"] {
+  color: var(--terracotta);
+  font-weight: 600;
+  border-bottom-color: var(--terracotta);
+}
+
+/* Login, Register and Profile: heading, messages and form share ONE centred column */
+body:has(> form[action="login.php"]) > :not(nav):not(script):not(p:has(> a[href="index.php"])),
+body:has(> form[action="register.php"]) > :not(nav):not(script):not(p:has(> a[href="index.php"])),
+body:has(> form[action="profile.php"]) > :not(nav):not(script):not(p:has(> a[href="index.php"])) {
+  max-width: 460px;
+  margin-left: auto;
+  margin-right: auto;
+}
+body:has(> form[action="login.php"]) > h2,
+body:has(> form[action="register.php"]) > h2,
+body:has(> form[action="profile.php"]) > h2 {
+  text-align: center;
+}
+body:has(> form[action="login.php"]) > p,
+body:has(> form[action="register.php"]) > p {
+  text-align: center;
+}
+form[action="login.php"],
+form[action="register.php"],
+form[action="profile.php"] {
+  max-width: 460px;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+/* the <br> tags in these forms made big gaps between label and box */
+form[action="login.php"] br,
+form[action="register.php"] br,
+form[action="profile.php"] br { display: none; }
+form[action="login.php"] button[type="submit"],
+form[action="register.php"] button[type="submit"],
+form[action="profile.php"] button[type="submit"] {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+/* ============================================================================
+ * MOBILE NAVIGATION AND SEARCH FIX
+ * ============================================================================ */
+
+@media (max-width: 600px) {
+
+  /* Keep navigation compact on mobile */
+  nav[aria-label="Main navigation"] {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.65rem 0.75rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  nav[aria-label="Main navigation"] a {
+    flex: 0 0 auto;
+    min-width: 58px;
+    padding: 0.25rem 0.2rem;
+    font-size: 0.65rem;
+  }
+
+  nav[aria-label="Main navigation"] a::before {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Keep search input and button on the same row */
+  form[action="productlist.php"] {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    padding: 0.5rem;
+  }
+
+  form[action="productlist.php"] input[type="text"] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  form[action="productlist.php"] button {
+    flex: 0 0 auto;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.7rem;
+  }
+}
