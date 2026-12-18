@@ -59,7 +59,8 @@ document.addEventListener('DOMContentLoaded', () => {
             cartBody.innerHTML = '<tr><td colspan="6">Your MupokBeli cart is empty.</td></tr>';
         } else {
             items.forEach(item => {
-                const maxQty = Math.min(item.stock, 5);
+                const itemCap = Number(item.price) > 200.00 ? 2 : 5;
+                const maxQty = Math.min(item.stock, itemCap);
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${escapeHtml(item.product_name)} <small>(Stock: ${item.stock})</small></td>
