@@ -42,11 +42,28 @@ $states = $pdo->query("SELECT state_id, state_name, base_shipping_rm FROM states
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
     <title>Shopping Cart - MupokBeli Sarawak Crafts</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
 </head>
 <body>
+<nav aria-label="Main navigation">
+    <a href="index.php">Home</a> |
+    <a href="productlist.php">All crafts</a> |
+    <a href="cart.php" aria-current="page">Cart</a>
+    <?php if (!empty($_SESSION['user_id'])): ?>
+        | <a href="order_history.php">Order History</a>
+        | <a href="profile.php">My Profile</a>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+            | <a href="admin/dashboard.php">Admin</a>
+        <?php endif; ?>
+        | <a href="logout.php">Logout</a>
+    <?php else: ?>
+        | <a href="login.php">Login</a>
+        | <a href="register.php">Register</a>
+    <?php endif; ?>
+</nav>
+
 <main class="cart-container">
-    <p><a href="index.php">Home</a> | <a href="productlist.php">Continue Shopping</a> | <a href="cart.php">Cart</a></p>
     <h1>Your MupokBeli Shopping Cart</h1>
 
     <div id="cart-alert" class="alert" role="alert" style="display:none;"></div>

@@ -57,7 +57,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login - MupokBeli Sarawak</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
 </head>
 <body>
     <p><a href="index.php">Home</a> | <a href="productlist.php">All crafts</a> | <a href="register.php">Register</a></p>

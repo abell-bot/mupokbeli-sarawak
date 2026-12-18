@@ -42,6 +42,8 @@ if (!$product) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $product ? e($product['product_name']) : 'Craft not found' ?> - MupokBeli</title>
     <meta name="csrf-token" content="<?= e($_SESSION['csrf_token'] ?? '') ?>">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
 </head>
 <body>
 

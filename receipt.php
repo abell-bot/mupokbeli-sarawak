@@ -101,6 +101,8 @@ $isPaid = in_array(
         }
     </style>
 
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
 </head>
 
 <body>
