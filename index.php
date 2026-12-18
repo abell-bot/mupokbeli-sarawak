@@ -35,22 +35,12 @@ $newest = $pdo->query(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MupokBeli - Sarawak Traditional Crafts</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
 </head>
-<body>
+<body class="home">
 
-<nav aria-label="Main navigation">
-    <a href="index.php">Home</a> |
-    <a href="productlist.php">All crafts</a> |
-    <a href="cart.php">Cart</a>
-    <?php if (!empty($_SESSION['user_id'])): ?>
-        | <a href="order_history.php">Order History</a>
-        | <a href="profile.php">My Profile</a>
-        | <a href="logout.php">Logout</a>
-    <?php else: ?>
-        | <a href="login.php">Login</a>
-        | <a href="register.php">Register</a>
-    <?php endif; ?>
-</nav>
+<?php require __DIR__ . '/includes/nav.php'; ?>
 
 <h1>MupokBeli</h1>
 <p>Authentic Sarawak traditional crafts, delivered across Malaysia.</p>

@@ -79,19 +79,15 @@ $token = csrf_token();
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin - Products | Mupok Beli</title>
     <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="icon" type="image/png" href="../assets/images/logo/favicon.png">
 </head>
 <body>
     <h1>Products</h1>
 
-    <p>
-        <a href="products.php">Products</a> |
-        <a href="orders.php">Orders</a> |
-        <a href="categories.php">Categories</a> |
-        <a href="members.php">Members</a> |
-        <a href="transactions.php">Transactions</a>
-    </p>
+    <?php include __DIR__ . '/../includes/admin_nav.php'; ?>
 
     <p>
         <!-- Opens the Add Product form -->
