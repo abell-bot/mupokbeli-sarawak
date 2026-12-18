@@ -1,3 +1,4 @@
+
 <?php
 /* ================================================================================
  * MUPOK BELI SARAWAK TRADITIONAL CRAFTS
@@ -30,13 +31,21 @@ function evaluateStoreRules(
             $errors[] = "Product '{$name}' is no longer available.";
         }
 
-        // RULE 1: Strict Stock & Per-Item Craft Cap (1 to min(stock, 5))
+        // RULE 1: Strict Stock & Per-Item Craft Cap
+        // Products above RM200: maximum 2 units.
+        // Products priced RM200 or below: maximum 5 units.
+        $maxCap = ($price > 200.00) ? 2 : 5;
+
         if ($qty < 1 || $qty > $stock) {
             $errors[] = "Invalid quantity for '{$name}'. Available stock: {$stock}.";
         }
 
-        if ($qty > 5) {
-            $errors[] = "Maximum purchase limit is 5 units per handcrafted item ('{$name}').";
+        if ($qty > $maxCap) {
+            $label = ($price > 200.00)
+                ? "high-value item (above RM 200.00)"
+                : "handcrafted item";
+
+            $errors[] = "Maximum purchase limit is {$maxCap} units per {$label} ('{$name}').";
         }
 
         $lineTotal = round($price * $qty, 2);
@@ -95,7 +104,8 @@ function evaluateStoreRules(
     );
 
     // RULE 5: Database-Driven Regional Shipping
-    // Free shipping >= RM 150; otherwise states.base_shipping_rm
+    // Free shipping >= RM 150 after discounts;
+    // otherwise states.base_shipping_rm
     $shippingFee = 0.00;
 
     if ($totalUnits > 0) {
@@ -136,3 +146,4 @@ function evaluateStoreRules(
         'errors'          => $errors
     ];
 }
+

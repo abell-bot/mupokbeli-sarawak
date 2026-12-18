@@ -177,19 +177,26 @@ $form_active = $editing ? ((int) $editing['is_active'] === 1) : true;
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin - Categories | Mupok Beli</title>
     <link rel="stylesheet" href="../assets/css/admin.css">
+    <style>
+    .category-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .category-status input {
+        width: 18px !important;
+        margin: 0;
+    }
+    </style>
+    <link rel="icon" type="image/png" href="../assets/images/logo/favicon.png">
 </head>
 <body>
     <h1>Categories</h1>
 
-    <p>
-        <a href="products.php">Products</a> |
-        <a href="orders.php">Orders</a> |
-        <a href="categories.php">Categories</a> |
-        <a href="members.php">Members</a> |
-        <a href="transactions.php">Transactions</a>
-    </p>
+    <?php include __DIR__ . '/../includes/admin_nav.php'; ?>
 
     <?php if ($message !== ''): ?>
         <p class="alert-success"><strong><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></strong></p>
@@ -226,13 +233,16 @@ $form_active = $editing ? ((int) $editing['is_active'] === 1) : true;
             <textarea id="description" name="description" rows="3" cols="50" maxlength="300" required><?php echo htmlspecialchars($form_desc, ENT_QUOTES, 'UTF-8'); ?></textarea>
         </div><br>
 
-        <div>
-            <label>
-                <!-- Tick = Active, untick = Inactive -->
-                <input type="checkbox" name="is_active" value="1" <?php echo $form_active ? 'checked' : ''; ?>>
-                Active
-            </label>
-        </div><br>
+        <div class="category-status">
+            <input
+                type="checkbox"
+                id="is_active"
+                name="is_active"
+                value="1"
+                <?php echo $form_active ? 'checked' : ''; ?>
+            >
+            <label for="is_active">Active</label>
+        </div>
 
         <button type="submit"><?php echo $editing ? 'Update Category' : 'Add Category'; ?></button>
         <?php if ($editing): ?>

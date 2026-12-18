@@ -1,0 +1,391 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap');
+
+/* ============================================================================
+ * Member 8 — Dhanushini A/P Balan (103867)
+ * Purpose: Matching MupokBeli admin dashboard styling aligned with the
+ *          logo's indigo, terracotta, gold, and forest green tones.
+ * ============================================================================ */
+
+:root {
+  --brand: #b64b2e;
+  --brand-dark: #8e361e;
+  --navy: #262c52;
+  --accent: #c9963b;
+  --forest: #3b6647;
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --text: #262c52;
+  --muted: #676c80;
+  --border: #e2dcd0;
+  --tint: #f2eee6;
+  --ok-bg: #e6f4ea;
+  --ok-text: #1e5b2f;
+  --err-bg: #fdecea;
+  --err-text: #8e361e;
+  --radius: 3px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem 1.25rem 3.5rem;
+  font-family: "Jost", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2 {
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+body::before {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin-bottom: 0.65rem;
+  background: url("../images/logo/favicon.png") no-repeat left center / contain;
+}
+
+h1 {
+  margin: 0.30rem 0 0.75rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+body::before {
+  content: "";
+  display: block;
+  height: 64px;
+  margin-bottom: 0.75rem;
+  background: url("../images/logo/logo-header.png") no-repeat left center / contain;
+}
+
+.admin-nav, body > p:first-of-type + p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-nav a {
+  padding: 0.5rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.admin-nav a[aria-current="page"], .admin-nav a:hover {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+button {
+  padding: 0.55rem 1.15rem;
+  font: 500 0.78rem/1 "Jost", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--brand);
+  border: 1px solid var(--brand);
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 42px;
+}
+
+button:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--tint);
+}
+
+.alert-success, .alert-error {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  margin: 1rem 0;
+}
+
+.alert-success { background: var(--ok-bg); color: var(--ok-text); }
+.alert-error { background: var(--err-bg); color: var(--err-text); }
+.char-counter { color: var(--muted); }
+
+.table-wrap { overflow-x: auto; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+th, td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--tint);
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+  body > table { display: block; overflow-x: auto; }
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.dash-status {
+  color: var(--muted);
+  min-height: 1.5rem;
+}
+
+.dash-status.is-error {
+  color: var(--err-text);
+  background: var(--err-bg);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+}
+
+.card-warn {
+  border-top-color: var(--brand);
+}
+
+.card-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--navy);
+  word-break: break-word;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.chart-box {
+  min-width: 0;
+  margin: 0;
+  padding: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.chart-box figcaption {
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.6rem;
+}
+
+.chart-canvas {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  min-width: 0;
+}
+
+.chart-wide .chart-canvas {
+  height: 240px;
+}
+
+@media (min-width: 640px) {
+  body { padding: 1.5rem 2rem 4rem; }
+  .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+  .filter-bar { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+  .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  .chart-box { padding: 1.1rem; }
+  .chart-canvas { height: 280px; }
+  .chart-wide { grid-column: 1 / -1; }
+  .chart-wide .chart-canvas { height: 300px; }
+}
+
+/* ============================================================================
+ * ADMIN MENU + SALES REPORT (appended by Member 8)
+ * ============================================================================ */
+.admin-nav .nav-site {
+  margin-left: auto;
+  color: #ffffff;
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.admin-nav .nav-site:hover { background: var(--brand); border-color: var(--brand); color: #ffffff; }
+
+.num { text-align: right; white-space: nowrap; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1rem 0; }
+.btn-link {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--navy);
+  border-radius: var(--radius);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.btn-link:hover { background: var(--navy); color: #ffffff; }
+.pager { display: flex; gap: 1rem; align-items: center; justify-content: center; margin: 1.25rem 0; }
+@media print {
+  .admin-nav, .filter-bar, .report-actions, .pager, body::before { display: none; }
+}
+
+/* Teammates' admin pages use a plain <p> menu with "|" characters: style it like the buttons (CSS only, no PHP changed) */
+body > p:has(> a[href="products.php"]) {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0;
+  padding-bottom: 0.85rem; border-bottom: 1px solid var(--border);
+}
+body > p:has(> a[href="products.php"]) a {
+  padding: 0.5rem 0.9rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--navy);
+}
+body > p:has(> a[href="products.php"]) a:hover { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+
+/* ============================================================================
+ * MOBILE ADMIN NAVIGATION
+ * ============================================================================ */
+
+@media (max-width: 600px) {
+  .admin-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.75rem 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.68rem;
+  }
+
+  .admin-nav .nav-site {
+    margin-left: 0;
+  }
+}

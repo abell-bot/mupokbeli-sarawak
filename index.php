@@ -35,10 +35,12 @@ $newest = $pdo->query(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MupokBeli - Sarawak Traditional Crafts</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
 </head>
-<body>
+<body class="home">
 
-<p><a href="index.php">Home</a> | <a href="productlist.php">All crafts</a></p>
+<?php require __DIR__ . '/includes/nav.php'; ?>
 
 <h1>MupokBeli</h1>
 <p>Authentic Sarawak traditional crafts, delivered across Malaysia.</p>

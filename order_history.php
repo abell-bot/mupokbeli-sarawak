@@ -53,21 +53,19 @@ $paymentMethods = [
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
     <title>MupokBeli Order History</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
 </head>
 
 <body>
 
+<?php require __DIR__ . '/includes/nav.php'; ?>
+
     <h1>MupokBeli Order History</h1>
 
-    <p>Welcome, 
+    <p class="welcome">Welcome,
         <?= history_escape($_SESSION['full_name'] ?? 'Customer') ?>
     </p>
-
-    <a href="index.php">Home</a> |
-    <a href="productlist.php">Continue Shopping</a> |
-    <a href="profile.php">My Profile</a>
-
-    <hr>
 
     <h2>My Orders</h2>
 

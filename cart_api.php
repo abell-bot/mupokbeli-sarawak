@@ -1,4 +1,3 @@
-
 <?php
 /* ================================================================================
  * MUPOK BELI SARAWAK TRADITIONAL CRAFTS
@@ -41,12 +40,16 @@ if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = []; // [product_id => quantity]
 }
 
-// If logged in, load existing DB cart_items into session if session is empty
-if (!empty($_SESSION['user_id']) && empty($_SESSION['cart'])) {
+// Synchronise logged-in customer's cart with the database
+if (!empty($_SESSION['user_id'])) {
     $stmt = $pdo->prepare("SELECT product_id, quantity FROM cart_items WHERE user_id = ?");
     $stmt->execute([$_SESSION['user_id']]);
-    foreach ($stmt->fetchAll() as $row) {
-        $_SESSION['cart'][(int)$row['product_id']] = (int)$row['quantity'];
+    $dbRows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    if (!empty($dbRows)) {
+        foreach ($dbRows as $row) {
+            $_SESSION['cart'][(int)$row['product_id']] = (int)$row['quantity'];
+        }
     }
 }
 
@@ -83,7 +86,8 @@ if ($action === 'add' || $action === 'update') {
     }
 
     $newQty = ($action === 'add') ? (($_SESSION['cart'][$productId] ?? 0) + $qty) : $qty;
-    $maxAllowed = min((int)$product['stock'], 5);
+    $itemCap    = ((float)$product['price'] > 200.00) ? 2 : 5;
+    $maxAllowed = min((int)$product['stock'], $itemCap);
 
     if ($newQty < 1 || $newQty > $maxAllowed) {
         http_response_code(400);
@@ -127,7 +131,7 @@ $stateInfo = $stateStmt->fetch() ?: [
 $liveItems = [];
 foreach ($_SESSION['cart'] as $pid => $qty) {
     $prod = getProductFromDb($pdo, (int)$pid);
-    if ($prod && (int)$prod['is_available'] && (int)$prod['stock'] > 0) {
+    if ($prod) {
         $prod['quantity']   = (int)$qty;
         $prod['line_total'] = round((float)$prod['price'] * (int)$qty, 2);
         $liveItems[]        = $prod;

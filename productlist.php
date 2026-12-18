@@ -28,11 +28,12 @@ $keyword = trim((string) ($_GET['search'] ?? ''));
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Crafts - MupokBeli</title>
     <meta name="csrf-token" content="<?= e($_SESSION['csrf_token'] ?? '') ?>">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
 </head>
 <body>
 
-<p><a href="index.php">Home</a> | <a href="productlist.php">All crafts</a> | <a href="cart.php">Cart</a></p>
-
+<?php require __DIR__ . '/includes/nav.php'; ?>
 
 <h1>Sarawak Crafts</h1>
 

@@ -86,8 +86,10 @@ $token = csrf_token();
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo $is_edit ? 'Edit Product' : 'Add Product'; ?> | Mupok Beli Admin</title>
     <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="icon" type="image/png" href="../assets/images/logo/favicon.png">
 </head>
 <body>
     <h1><?php echo $is_edit ? 'Edit Product' : 'Add New Product'; ?></h1>
