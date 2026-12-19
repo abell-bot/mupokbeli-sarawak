@@ -25,4 +25,5 @@ $adminLinks = [
     <a href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"<?= basename($href) === $adminCurrent ? ' aria-current="page"' : '' ?>><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></a>
 <?php endforeach; ?>
     <a class="nav-site" href="../index.php">View Site &rarr;</a>
+        <a class="nav-logout" href="../logout.php">Logout</a>
 </nav>
