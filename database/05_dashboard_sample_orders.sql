@@ -7,7 +7,7 @@
 USE mupokbeli_db;
 SET @skip_db_audit_trigger = 1;
 
-INSERT INTO orders (order_number,user_id,recipient_name,recipient_phone,delivery_address,postcode,city,state_id,subtotal_amount,shipping_fee,discount_amount,total_amount,payment_method,payment_reference,order_status,created_at) VALUES ('MB-20261005-0004',7,'Mohammad Haziq Iman Bin Rosli','0168234567','Lot 402, Lorong Desa Senadin 3A','98000','Miri',1,384.00,0.00,0.00,384.00,'DuitNow_QR','DUIT-500148','Completed','2026-10-05 10:20:00');
+INSERT INTO orders (order_number,user_id,recipient_name,recipient_phone,delivery_address,postcode,city,state_id,subtotal_amount,shipping_fee,discount_amount,total_amount,payment_method,payment_reference,order_status,created_at) VALUES ('MB-20261005-0004',7,'Mohamad Haziq Iman Bin Rosli','0168234567','Lot 402, Lorong Desa Senadin 3A','98000','Miri',1,384.00,0.00,0.00,384.00,'DuitNow_QR','DUIT-500148','Completed','2026-10-05 10:20:00');
 INSERT INTO order_items (order_id,product_id,product_name_snapshot,unit_price,quantity,line_total) SELECT order_id,3,'Songket Sarawak Gold Thread Shawl',320.00,1,320.00 FROM orders WHERE order_number='MB-20261005-0004';
 INSERT INTO order_items (order_id,product_id,product_name_snapshot,unit_price,quantity,line_total) SELECT order_id,8,'Kenyah Tree of Life Beaded Wristband',32.00,2,64.00 FROM orders WHERE order_number='MB-20261005-0004';
 
@@ -32,7 +32,7 @@ INSERT INTO orders (order_number,user_id,recipient_name,recipient_phone,delivery
 INSERT INTO order_items (order_id,product_id,product_name_snapshot,unit_price,quantity,line_total) SELECT order_id,11,'Sarawak Bemban Reed Floor Mat',160.00,1,160.00 FROM orders WHERE order_number='MB-20261114-0010';
 INSERT INTO order_items (order_id,product_id,product_name_snapshot,unit_price,quantity,line_total) SELECT order_id,20,'Kuching Heritage Clay Coaster Set',48.00,2,96.00 FROM orders WHERE order_number='MB-20261114-0010';
 
-INSERT INTO orders (order_number,user_id,recipient_name,recipient_phone,delivery_address,postcode,city,state_id,subtotal_amount,shipping_fee,discount_amount,total_amount,payment_method,payment_reference,order_status,created_at) VALUES ('MB-20261118-0011',7,'Mohammad Haziq Iman Bin Rosli','0168234567','Lot 402, Lorong Desa Senadin 3A','98000','Miri',1,283.00,8.00,0.00,291.00,'Dummy_Card','DUMM-500407','Completed','2026-11-18 12:00:00');
+INSERT INTO orders (order_number,user_id,recipient_name,recipient_phone,delivery_address,postcode,city,state_id,subtotal_amount,shipping_fee,discount_amount,total_amount,payment_method,payment_reference,order_status,created_at) VALUES ('MB-20261118-0011',7,'Mohamad Haziq Iman Bin Rosli','0168234567','Lot 402, Lorong Desa Senadin 3A','98000','Miri',1,283.00,8.00,0.00,291.00,'Dummy_Card','DUMM-500407','Completed','2026-11-18 12:00:00');
 INSERT INTO order_items (order_id,product_id,product_name_snapshot,unit_price,quantity,line_total) SELECT order_id,15,'Kenyalang Hornbill Wooden Desk Sculpture',155.00,1,155.00 FROM orders WHERE order_number='MB-20261118-0011';
 INSERT INTO order_items (order_id,product_id,product_name_snapshot,unit_price,quantity,line_total) SELECT order_id,16,'Engkeramba Carved Hardwood Bookends',128.00,1,128.00 FROM orders WHERE order_number='MB-20261118-0011';
 
@@ -56,7 +56,7 @@ INSERT INTO order_items (order_id,product_id,product_name_snapshot,unit_price,qu
 INSERT INTO orders (order_number,user_id,recipient_name,recipient_phone,delivery_address,postcode,city,state_id,subtotal_amount,shipping_fee,discount_amount,total_amount,payment_method,payment_reference,order_status,created_at) VALUES ('MB-20261210-0017',6,'Zechariah Vieri Anak Sari','0145678901','No. 25, Jalan Tun Jugah, Tabuan Jaya','93350','Kuching',1,140.00,8.00,0.00,148.00,'SPayGlobal',NULL,'Pending Payment','2026-12-10 09:05:00');
 INSERT INTO order_items (order_id,product_id,product_name_snapshot,unit_price,quantity,line_total) SELECT order_id,18,'Mini Tajau Dragon Glazed Ceramic Jar',140.00,1,140.00 FROM orders WHERE order_number='MB-20261210-0017';
 
-INSERT INTO orders (order_number,user_id,recipient_name,recipient_phone,delivery_address,postcode,city,state_id,subtotal_amount,shipping_fee,discount_amount,total_amount,payment_method,payment_reference,order_status,created_at) VALUES ('MB-20261212-0018',7,'Mohammad Haziq Iman Bin Rosli','0168234567','Lot 402, Lorong Desa Senadin 3A','98000','Miri',1,469.90,0.00,0.00,469.90,'FPX_Online_Banking','FPX-500666','Processing','2026-12-12 17:30:00');
+INSERT INTO orders (order_number,user_id,recipient_name,recipient_phone,delivery_address,postcode,city,state_id,subtotal_amount,shipping_fee,discount_amount,total_amount,payment_method,payment_reference,order_status,created_at) VALUES ('MB-20261212-0018',7,'Mohamad Haziq Iman Bin Rosli','0168234567','Lot 402, Lorong Desa Senadin 3A','98000','Miri',1,469.90,0.00,0.00,469.90,'FPX_Online_Banking','FPX-500666','Processing','2026-12-12 17:30:00');
 INSERT INTO order_items (order_id,product_id,product_name_snapshot,unit_price,quantity,line_total) SELECT order_id,1,'Pua Kumbu Ikat Table Runner',189.90,1,189.90 FROM orders WHERE order_number='MB-20261212-0018';
 INSERT INTO order_items (order_id,product_id,product_name_snapshot,unit_price,quantity,line_total) SELECT order_id,5,'Iban Marik Empang Beaded Collar',280.00,1,280.00 FROM orders WHERE order_number='MB-20261212-0018';
 
