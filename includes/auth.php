@@ -3,6 +3,8 @@
 // MUPOK BELI: SARAWAK TRADITIONAL CRAFTS
 // TMN3223 Web Application Development - Final Assessment
 // Purpose: Authentication, session protection, and CSRF security helpers
+// Module Owner: Member 7 (Mohamad Haziq Iman Bin Rosli - 105015) - Admin Panel
+// Integrated By: Member 3 (Hafiq Rashdan Bin Rashidi - 104284) - User Auth & Profile Helpers
 // ============================================================================
 
 // Start session and load database connection
