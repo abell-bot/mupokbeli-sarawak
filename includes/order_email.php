@@ -3,7 +3,7 @@
 function loadReceiptSmtpConfig(): array
 {
     $path = getenv('MUPOKBELI_SMTP_CONFIG')
-        ?: dirname(__DIR__, 3) . '/mupokbeli-private/smtp.php';
+        ?: dirname(__DIR__, 3) . '/mupokbeli_private/smtp.php';
     if (!is_readable($path)) {
         throw new RuntimeException('Private SMTP configuration is not readable.');
     }
