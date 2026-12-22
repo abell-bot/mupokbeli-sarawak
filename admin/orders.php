@@ -16,7 +16,7 @@ $message = '';
 $error = '';
 
 // Valid order status workflow transitions
-// Allowed status steps (brief Section 3). Completed, Cancelled and Failed are final.
+// Allowed status steps. Completed, Cancelled and Failed are final.
 $allowed_transitions = [
     'Pending Payment' => ['Confirmed', 'Cancelled', 'Failed'],
     'Confirmed'       => ['Processing', 'Cancelled'],
